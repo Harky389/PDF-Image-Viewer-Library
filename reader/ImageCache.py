@@ -1,5 +1,3 @@
-from PySide6 import QtGui
-
 class ImageCache:
     def __init__(self):
         self.cache = {}
@@ -11,7 +9,7 @@ class ImageCache:
         return self.cache[page_num]
     
     def remove(self, page_num):
-        del self.cache[page_num]
+        self.cache.pop(page_num, None)
 
     def contains(self, page_num):
         return page_num in self.cache

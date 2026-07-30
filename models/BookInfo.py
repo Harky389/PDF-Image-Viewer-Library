@@ -8,4 +8,3 @@ class BookInfo:
     volume: str | None
     type: str #"folder", "pdf", etc
     path: Path
-    page_count: int

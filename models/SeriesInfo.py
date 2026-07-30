@@ -7,4 +7,6 @@ class SeriesInfo:
     author: str
     title: str
     path: Path
+    cover_path: Path 
     volumes: list[bi.BookInfo] = field(default_factory=list)
+    

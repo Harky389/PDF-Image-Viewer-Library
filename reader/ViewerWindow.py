@@ -13,8 +13,6 @@ class MyWidget(QtWidgets.QWidget):
         self.current_series_size = len(series_info.volumes) if series_info != None else None
         
         self.current_pixmap = None # current shown image
-
-        self.load_current_vol() # loads first vol of series
         
         self.setMouseTracking(True)
         self.installEventFilter(self)
@@ -42,6 +40,8 @@ class MyWidget(QtWidgets.QWidget):
         # create layout of widget for layout instructions
         layout = QtWidgets.QVBoxLayout(self)
         layout.addWidget(self.label)
+
+        self.load_current_vol() # loads first vol of series
 
         self.show_page(self.current_pg_idx)
 
@@ -117,8 +117,8 @@ class MyWidget(QtWidgets.QWidget):
         
     def load_current_vol(self):
         book = self.series_info.volumes[self.current_vol_idx]
-        self.current_book_size = book.page_count
         self.loader.load_book(book)
+        self.current_book_size = self.loader.page_count
 
     def next_volume(self):
         if self.current_vol_idx < self.current_series_size-1:
@@ -130,8 +130,8 @@ class MyWidget(QtWidgets.QWidget):
     def prev_volume(self):
         if 0 < self.current_vol_idx:
             self.current_vol_idx-=1
-            self.current_pg_idx=self.series_info.volumes[self.current_vol_idx].page_count
             self.load_current_vol()
+            self.current_pg_idx=self.current_book_size-1
             self.show_page(self.current_pg_idx)
     
     def toggle_fullscreen(self):
