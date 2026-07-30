@@ -1,6 +1,5 @@
-from BookInfo import BookInfo
+from models import BookInfo
 from PySide6.QtGui import QPixmap, QImage
-from BookLoader import BookLoader
 import fitz
 
 class CoverLoader:

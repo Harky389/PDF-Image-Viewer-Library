@@ -1,8 +1,8 @@
-import ImageCache
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtCore import QThreadPool, QRunnable, Slot
+from models import BookInfo
+from .ImageCache import ImageCache
 import fitz
-from BookInfo import BookInfo
 
 class Worker(QRunnable):
 
@@ -21,7 +21,7 @@ class BookLoader:
         self.doc = None # used if book a pdf
         self.render_scale = 1 # "
         self.page_count = None
-        self.cache = ImageCache.ImageCache()
+        self.cache = ImageCache()
         self.threadpool = QThreadPool()
 
     def preload(self, page):

@@ -1,7 +1,6 @@
 from PySide6.QtWidgets import QApplication
-from LibraryScanner import LibraryScanner
-from ViewerWindow import MyWidget
-from LibraryViewer import LibraryViewer
+from library import LibraryScanner, LibraryViewer
+from reader import ViewerWindow
 
 if __name__ =="__main__":
     import sys
@@ -19,8 +18,8 @@ if __name__ =="__main__":
 
     # creates widget object and loads pages to be viewed
     # aka creates window and loads pages from reading_list
-    # widget = MyWidget(series_info)
-
+    # widget = ViewerWindow(series_info)
+    
     widget = LibraryViewer(book_list)
     widget.resize(1920, 1080)
     widget.show()

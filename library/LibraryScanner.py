@@ -1,7 +1,5 @@
 from pathlib import Path
-from BookInfo import BookInfo
-from SeriesInfo import SeriesInfo
-import fitz # used to open pdfs
+from models import BookInfo, SeriesInfo
 
 class LibraryScanner:
     """

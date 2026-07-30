@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from pathlib import Path
-import BookInfo as bi
+from .BookInfo import BookInfo
 
 @dataclass
 class SeriesInfo:
@@ -8,5 +8,5 @@ class SeriesInfo:
     title: str
     path: Path
     cover_path: Path 
-    volumes: list[bi.BookInfo] = field(default_factory=list)
+    volumes: list[BookInfo] = field(default_factory=list)
     

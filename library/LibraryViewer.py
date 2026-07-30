@@ -1,5 +1,5 @@
 from PySide6 import QtWidgets
-from BookTile import BookTile
+from widgets import BookTile
 import time
 
 class LibraryViewer(QtWidgets.QWidget):

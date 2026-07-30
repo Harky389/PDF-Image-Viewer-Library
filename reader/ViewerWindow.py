@@ -1,11 +1,11 @@
 from PySide6 import QtWidgets, QtCore
-import BookLoader
+from .BookLoader import BookLoader
 
-class MyWidget(QtWidgets.QWidget):
+class ViewerWindow(QtWidgets.QWidget):
     def __init__(self, series_info):
         super().__init__()
    
-        self.loader = BookLoader.BookLoader()
+        self.loader = BookLoader()
         self.series_info = series_info
         self.current_vol_idx = 0
         self.current_pg_idx = 0
