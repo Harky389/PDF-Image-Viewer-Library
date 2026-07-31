@@ -1,14 +1,18 @@
-from PySide6 import QtWidgets
+from PySide6 import QtWidgets, QtCore
 from widgets import BookTile
+from models import SeriesInfo
+from reader import ViewerWindow
+from . import LibraryScanner
 import time
 
 class LibraryViewer(QtWidgets.QWidget):
-    def __init__(self, books):
+    def __init__(self, main_folder, books):
         super().__init__()
 
         start = time.perf_counter()
 
         self.books = books
+        self.main_folder = main_folder
 
         self.layout = QtWidgets.QVBoxLayout(self)
 
@@ -46,8 +50,9 @@ class LibraryViewer(QtWidgets.QWidget):
 
         print(time.perf_counter() - start)
 
-
-    def open_series(self, author, title):
-        # TODO: implement
-        pass
+    def open_series(self, series: SeriesInfo):
+        self.scanner = LibraryScanner()
+        found = self.scanner.select_book(self.main_folder, series.author, series.title)
+        self.viewer = ViewerWindow(found)
+        self.viewer.show()
 

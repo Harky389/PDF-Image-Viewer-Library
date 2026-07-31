@@ -1,1 +1,1 @@
-from .ViewerWindow import ViewerWindow
+from .viewer_window import ViewerWindow

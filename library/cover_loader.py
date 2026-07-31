@@ -4,8 +4,8 @@ import fitz
 
 class CoverLoader:
     
+    @staticmethod
     def load_cover(book: BookInfo) -> QPixmap:
-        print(book.path)
         
         if book.type == 'pdf':
             pix = fitz.open(book.path)[0].get_pixmap()

@@ -1,7 +1,7 @@
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtCore import QThreadPool, QRunnable, Slot
 from models import BookInfo
-from .ImageCache import ImageCache
+from .image_cache import ImageCache
 import fitz
 
 class Worker(QRunnable):

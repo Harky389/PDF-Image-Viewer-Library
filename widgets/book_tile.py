@@ -1,12 +1,13 @@
 from PySide6 import QtWidgets, QtCore
-from SeriesInfo import SeriesInfo
-from CoverLoader import CoverLoader
+from models import SeriesInfo
+from library.cover_loader import CoverLoader
 
 class BookTile(QtWidgets.QFrame):
     clicked = QtCore.Signal(SeriesInfo)
 
     def __init__(self, series: SeriesInfo):
         super().__init__()
+        self.series = series
 
         layout = QtWidgets.QVBoxLayout(self)
 
@@ -16,7 +17,6 @@ class BookTile(QtWidgets.QFrame):
                 i+=1
                 cover_book = series.volumes[i]
 
-        print(cover_book.title)
         cover = QtWidgets.QLabel()
         pixmap = CoverLoader.load_cover(cover_book)
         cover.setPixmap(
@@ -42,4 +42,7 @@ class BookTile(QtWidgets.QFrame):
         layout.addWidget(title)
         layout.addWidget(author)
 
-        # TODO create book tile to be put into LibraryViewer
+
+    def mousePressEvent(self, event):
+        self.clicked.emit(self.series)
+        super().mousePressEvent(event)

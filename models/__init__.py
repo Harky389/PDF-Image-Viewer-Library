@@ -1,2 +1,2 @@
-from .BookInfo import BookInfo
-from .SeriesInfo import SeriesInfo
+from .book_info import BookInfo
+from .series_info import SeriesInfo

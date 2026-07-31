@@ -5,7 +5,7 @@ from reader import ViewerWindow
 if __name__ =="__main__":
     import sys
 
-    main_folder = ""
+    main_folder = "D:\\Doujin"
     scanner = LibraryScanner()
 
     # scans library for requested files and stores series info
@@ -20,7 +20,7 @@ if __name__ =="__main__":
     # aka creates window and loads pages from reading_list
     # widget = ViewerWindow(series_info)
     
-    widget = LibraryViewer(book_list)
+    widget = LibraryViewer(main_folder, book_list)
     widget.resize(1920, 1080)
     widget.show()
 

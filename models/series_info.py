@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from pathlib import Path
-from .BookInfo import BookInfo
+from .book_info import BookInfo
 
 @dataclass
 class SeriesInfo:

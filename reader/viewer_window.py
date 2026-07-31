@@ -1,5 +1,5 @@
 from PySide6 import QtWidgets, QtCore
-from .BookLoader import BookLoader
+from .book_loader import BookLoader
 
 class ViewerWindow(QtWidgets.QWidget):
     def __init__(self, series_info):
