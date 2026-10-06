@@ -6,5 +6,5 @@ class BookInfo:
     author: str
     title: str
     volume: str | None
-    type: str #"folder", "pdf", etc
-    path: Path
+    type: str | None#"folder", "pdf", etc
+    path: Path 

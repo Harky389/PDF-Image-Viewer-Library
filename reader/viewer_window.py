@@ -9,8 +9,8 @@ class ViewerWindow(QtWidgets.QWidget):
         self.series_info = series_info
         self.current_vol_idx = 0
         self.current_pg_idx = 0
-        self.current_book_size = None
-        self.current_series_size = len(series_info.volumes) if series_info != None else None
+        self.current_book_size = 0
+        self.current_series_size = len(series_info.volumes) 
         
         self.current_pixmap = None # current shown image
         
@@ -19,7 +19,7 @@ class ViewerWindow(QtWidgets.QWidget):
 
         #QLabel for the image
         self.label = QtWidgets.QLabel(self)
-        self.label.setAlignment(QtCore.Qt.AlignCenter) # align to center of window
+        self.label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter) # align to center of window
         self.label.setMouseTracking(True) # allows mouse move events to be tracked across this label
         
         # hide cursor after 1.5 seconds
@@ -30,7 +30,7 @@ class ViewerWindow(QtWidgets.QWidget):
         # overlay for UI
         self.overlay = QtWidgets.QWidget(self)
         self.overlay.setGeometry(0, 0, self.width(), 40)
-        self.overlay.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)
+        self.overlay.setAttribute(QtCore.Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.overlay.raise_()
 
         self.overlay_layout = QtWidgets.QHBoxLayout(self.overlay)
@@ -65,8 +65,8 @@ class ViewerWindow(QtWidgets.QWidget):
             self.label.setPixmap(
                 self.current_pixmap.scaled(
                     self.label.size(),
-                    QtCore.Qt.KeepAspectRatio, 
-                    QtCore.Qt.SmoothTransformation
+                    QtCore.Qt.AspectRatioMode.KeepAspectRatio, 
+                    QtCore.Qt.TransformationMode.SmoothTransformation
                 )
             )
 
@@ -83,19 +83,19 @@ class ViewerWindow(QtWidgets.QWidget):
     
     def keyPressEvent(self, event):
         # next page
-        if event.key() == QtCore.Qt.Key_Right:
+        if event.key() == QtCore.Qt.Key.Key_Right:
             self.next_page()
         
         # prev page
-        if event.key() == QtCore.Qt.Key_Left:
+        if event.key() == QtCore.Qt.Key.Key_Left:
             self.prev_page()
         
         # full screen toggle
-        if event.key() == QtCore.Qt.Key_F:
+        if event.key() == QtCore.Qt.Key.Key_F:
             self.toggle_fullscreen()
 
         # exit viewer
-        if event.key() == QtCore.Qt.Key_Escape:
+        if event.key() == QtCore.Qt.Key.Key_Escape:
                 self.close()
     
 
@@ -143,13 +143,13 @@ class ViewerWindow(QtWidgets.QWidget):
             self.showFullScreen()
         
     def hide_cursor(self):
-        self.setCursor(QtCore.Qt.BlankCursor)
+        self.setCursor(QtCore.Qt.CursorShape.BlankCursor)
 
     def show_cursor(self):
         self.unsetCursor()
 
     def eventFilter(self, watched, event):
-        if event.type() == QtCore.QEvent.MouseMove:
+        if event.type() == QtCore.QEvent.Type.MouseMove:
             self.show_cursor()
             self.cursor_timer.start()
         return False

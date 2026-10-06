@@ -7,6 +7,6 @@ class SeriesInfo:
     author: str
     title: str
     path: Path
-    cover_path: Path 
-    volumes: list[BookInfo] = field(default_factory=list)
+    cover_path: Path | None
+    volumes: list[BookInfo] = field(default_factory=list) 
     

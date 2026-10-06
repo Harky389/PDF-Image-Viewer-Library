@@ -2,16 +2,15 @@ from PySide6.QtWidgets import QApplication
 from library import LibraryScanner, LibraryViewer
 from reader import ViewerWindow
 
-if __name__ =="__main__":
+def main():
     import sys
 
-    main_folder = "D:\\Doujin"
-    scanner = LibraryScanner()
+    main_folder = "F:\\Doujin\\"
 
     # scans library for requested files and stores series info
     # series_info = scanner.select_book(main_folder, author_input="", book_input="")
 
-    book_list = scanner.scan_library(main_folder) # for libraryViewer when ready
+    book_list = LibraryScanner.scan_library(main_folder) # for libraryViewer when ready
 
     # creates app object to manage GUI
     app = QApplication([])
@@ -25,4 +24,7 @@ if __name__ =="__main__":
     widget.show()
 
     sys.exit(app.exec())
+
+if __name__ == "__main__":
+    main()
     

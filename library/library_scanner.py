@@ -12,11 +12,21 @@ class LibraryScanner:
     Attributes:
         N/A 
     """
+    @staticmethod
+    def scan_library(folder: str):
+        """
+        Scans the entire library directory to create a list of SeriesInfo objects.
 
-    def scan_library(self, main_folder: str):
+        Args:
+            folder: Root directory of library
+
+        Returns:
+            A list of SeriesInfo objects representing all series found in the library.
+        """
+
         series_list = []
 
-        main_folder = Path(main_folder)
+        main_folder = Path(folder)
 
         for author in main_folder.iterdir():
             if not author.is_dir():
@@ -26,16 +36,17 @@ class LibraryScanner:
                 if not series.is_dir():
                     continue
 
-                series_list.append(self._scan_series(series))
+                series_list.append(LibraryScanner._scan_series(series))
 
         return series_list
 
-    def select_book(self, main_folder: str, author_input: str, book_input: str):
+    @staticmethod
+    def select_book(folder: str, author_input: str, book_input: str):
         """
         Searches library for requested book.
 
         Args:
-            main_folder: Root directory of library
+            folder: Root directory of library
             author_input: Name of author to search for
             book_input: Title of the book or series
 
@@ -43,19 +54,20 @@ class LibraryScanner:
             A SeriesInfo object if a book/series is found, 
             otherwise None
         """
-        main_folder = Path(main_folder)
+        main_folder = Path(folder)
         
-        author_folder = self._find_author_folder(author_input, main_folder)
+        author_folder = LibraryScanner._find_author_folder(author_input, main_folder)
         if not author_folder:
             return None
             
-        series_folder = self._find_series_folder(book_input, author_folder)
+        series_folder = LibraryScanner._find_series_folder(book_input, author_folder)
         if not series_folder:
             return None
 
-        return self._scan_series(series_folder)
+        return LibraryScanner._scan_series(series_folder)
   
-    def _find_author_folder(self, author_input: str, main_folder: Path) -> Path|None:
+    @staticmethod
+    def _find_author_folder(author_input: str, main_folder: Path) -> Path|None:
         """
         Searches root directory for author folder.
 
@@ -72,7 +84,8 @@ class LibraryScanner:
                 return author_folder
         return None
 
-    def _find_series_folder(self, book_input: str, author_folder: Path) -> Path|None:
+    @staticmethod
+    def _find_series_folder(book_input: str, author_folder: Path) -> Path|None:
         """
         Searches author's folder for series folder.
 
@@ -89,7 +102,8 @@ class LibraryScanner:
                 return book_folder
         return None
         
-    def _scan_series(self, series_folder: Path) -> SeriesInfo:
+    @staticmethod
+    def _scan_series(series_folder: Path) -> SeriesInfo:
         """
         Scans series folder to create SeriesInfo object.
 
@@ -99,11 +113,12 @@ class LibraryScanner:
         Returns:
             SeriesInfo object
         """
+
         if any(item.is_dir() for item in series_folder.iterdir()):
-           volumes = self._scan_multi_volume(series_folder)
+           volumes = LibraryScanner._scan_multi_volume(series_folder)
 
         else:
-            volumes = self._scan_single_volume(series_folder)
+            volumes = LibraryScanner._scan_single_volume(series_folder)
 
         return SeriesInfo(
             series_folder.parent.name, 
@@ -114,7 +129,8 @@ class LibraryScanner:
             
         )
     
-    def _scan_multi_volume(self, series_folder: Path) -> list[BookInfo]:
+    @staticmethod
+    def _scan_multi_volume(series_folder: Path) -> list[BookInfo]:
         """
         Scans series folder to turn each individual volume into a BookINfo object.
 
@@ -126,20 +142,23 @@ class LibraryScanner:
         """
         volumes = []
         for volume in series_folder.iterdir():
-
-            type, path = self._find_book_type(volume)
-
-            volumes.append(BookInfo(
-                series_folder.parent.name, # author name
-                series_folder.name,
-                volume.name, 
-                type,
-                path
-            ))
+            try:
+                type, path = LibraryScanner._find_book_type(volume)
+    
+                volumes.append(BookInfo(
+                    series_folder.parent.name, # author name
+                    series_folder.name,
+                    volume.name, 
+                    type,
+                    path
+                ))
+            except ValueError as e:
+                print(f"Series Folder not found: {series_folder}. Error: {e}")
 
         return volumes
 
-    def _scan_single_volume(self, series_folder: Path) -> list[BookInfo]:
+    @staticmethod
+    def _scan_single_volume(series_folder: Path) -> list[BookInfo]:
         """
         Scans series folder to create a BookInfo object
 
@@ -151,19 +170,23 @@ class LibraryScanner:
         """
         volumes = []
 
-        type, path = self._find_book_type(series_folder)
+        try:
+            type, path = LibraryScanner._find_book_type(series_folder)
 
-        volumes.append(BookInfo(
-            series_folder.parent.name, # author name
-            series_folder.name,
-            None, 
-            type,
-            path
-        ))
+            volumes.append(BookInfo(
+                series_folder.parent.name, # author name
+                series_folder.name,
+                None, 
+                type,
+                path
+            ))
+        except ValueError as e:
+            print(f"Series Folder not found: {series_folder}. Error: {e}")
 
         return volumes
-    
-    def _find_book_type(self, folder: Path) -> tuple[str|None, Path|None]:
+
+    @staticmethod
+    def _find_book_type(folder: Path) -> tuple[str, Path]:
         """
         Determines the book type based on files in given folder.
 
@@ -175,15 +198,16 @@ class LibraryScanner:
             Otherwise (None, None) if no supported files found.
         """
         for item in folder.iterdir():
+
             if not item.is_file():
                 continue
 
             suffix = item.suffix.lower()
 
             if suffix == '.pdf':
-                return 'pdf', item # return pdf file
+                return ('pdf', item) # return pdf file
             
             elif suffix in {'.webp', '.png','.jpg', '.jpeg'}:
-                return 'image', folder # return folder images live in
+                return ('image', folder) # return folder images live in
 
-        return None, None
+        raise ValueError(f"Unsupported file type: None of the files in {folder} are supported.")
